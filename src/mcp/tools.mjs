@@ -3,7 +3,8 @@ import { FLOW_MCP_TOOL, runFlowMcpTool } from './flow-tool.mjs';
 
 // Standalone copy (installer.mjs copies src/mcp/ verbatim into Codex plugins); revisit if bundled.
 const TARGET_ENUM = ['agy', 'codex', 'claude', 'dsh', 'grok'];
-const EFFORT_ENUM = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra'];
+// Exact union of TARGET_EFFORTS values across all drivers (asserted in mcp-install.test.mjs).
+const EFFORT_ENUM = ['off', 'none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra'];
 const CWD_PROP = {
   type: 'string',
   description: 'Absolute path to the workspace/repository directory.',
@@ -16,11 +17,12 @@ const MODEL_PARAM_DESC =
 const EFFORT_PARAM_DESC =
   'Optional reasoning effort override. Pass separately instead of appending ' +
   'effort suffixes (such as -medium) to model. Supported values per target: ' +
+  'agy: low|medium|high|xhigh (xhigh on neon, hydrogen); ' +
   'codex: none|minimal|low|medium|high|xhigh|max|ultra; ' +
-  'claude: low|medium|high|xhigh|max; dsh: off|low|high|max; ' +
-  'grok: none|minimal|low|medium|high|xhigh|max; ' +
-  'agy: low|medium|high (+xhigh on neon/hydrogen). ' +
-  'Never pass `ultra` to a driver that does not support it.';
+  'claude: low|medium|high|xhigh|max; ' +
+  'dsh: off|low|high|max; ' +
+  'grok: none|minimal|low|medium|high|xhigh|max. ' +
+  'Pass only values supported by the chosen target.';
 
 export const TOOLS = [
   {

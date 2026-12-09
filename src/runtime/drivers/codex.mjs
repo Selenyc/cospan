@@ -6,9 +6,6 @@ import {
 } from './shared.mjs';
 import { createStreamOutcome } from './stream-outcome.mjs';
 
-const EFFORT_LABEL = 'none|minimal|low|medium|high|xhigh|max|ultra';
-const VALID_EFFORTS = new Set(EFFORT_LABEL.split('|'));
-
 function cleanCodexStderr(stderr) {
   return String(stderr || '')
     .split(/\r?\n/)
@@ -24,8 +21,6 @@ export function resolveCodexModelAndEffort(options = {}) {
     defaultSendModel: 'gpt-6.2-sol',
     defaultSendEffort: 'high',
     defaultAskEffort: 'low',
-    validEfforts: VALID_EFFORTS,
-    expectedLabel: EFFORT_LABEL,
   });
 }
 
