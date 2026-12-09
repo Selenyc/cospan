@@ -19,7 +19,8 @@ const TARGET_DOCS = {
     defaultNote:
       '`~/.cospan/config.json` and `<workspace>/.cospan/config.json` defaults; ' +
       'pass `inherit` to defer to Codex CLI settings',
-    effortsNote: 'supported `--effort`: `low`, `medium`, `high`, `xhigh`',
+    effortsNote:
+      'supported `--effort`: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `ultra`',
     strengths:
       'Delegate code review, second-opinion debugging, repository research, ' +
       'scoped implementation tasks, or (only when explicitly requested via Codex) ' +
@@ -186,6 +187,8 @@ function renderAgyWaitRecipeSection(cmd, useInlineWait) {
 
 function renderAgyLaunchAndWaitSections(targetId, cmd, doc, useInlineWait) {
   const waitFlag = useInlineWait ? ' --wait' : '';
+  const effortOptions =
+    targetId === 'codex' ? 'none|minimal|low|medium|high|xhigh|max|ultra' : 'low|medium|high|xhigh';
   const launchTitle = useInlineWait
     ? 'Managed delegation (`send --wait`, default for any real task or tool-using work)'
     : 'Background session (`send`, default for any real task or tool-using work)';
@@ -194,7 +197,7 @@ function renderAgyLaunchAndWaitSections(targetId, cmd, doc, useInlineWait) {
     `- **${launchTitle}:**\n` +
     `  \`\`\`bash\n` +
     `  ${cmd} send --to ${targetId}${waitFlag} [--readonly] [--restricted] [--raw] \\\n` +
-    `    [--model <id>] [--effort <low|medium|high|xhigh>] [--timeout 60m] --prompt "<task>"\n` +
+    `    [--model <id>] [--effort <${effortOptions}>] [--timeout 60m] --prompt "<task>"\n` +
     `  \`\`\`\n` +
     `  - **Permissions**: Runs \`unrestricted\` by default so cross-directory reads, builds, ` +
     `and tool caches never stall on OS sandbox prompts. Pass \`--restricted\` (or set ` +

@@ -6,7 +6,8 @@ import {
 } from './shared.mjs';
 import { createStreamOutcome } from './stream-outcome.mjs';
 
-const VALID_EFFORTS = new Set(['none', 'minimal', 'low', 'medium', 'high', 'xhigh']);
+const EFFORT_LABEL = 'none|minimal|low|medium|high|xhigh|max|ultra';
+const VALID_EFFORTS = new Set(EFFORT_LABEL.split('|'));
 
 function cleanCodexStderr(stderr) {
   return String(stderr || '')
@@ -24,15 +25,7 @@ export function resolveCodexModelAndEffort(options = {}) {
     defaultSendEffort: 'high',
     defaultAskEffort: 'low',
     validEfforts: VALID_EFFORTS,
-    expectedLabel: 'none|minimal|low|medium|high|xhigh',
-    aliases: {
-      max: {
-        to: 'xhigh',
-        warn:
-          'cospan: codex uses low|medium|high|xhigh reasoning effort; ' +
-          'mapping --effort max -> xhigh\n',
-      },
-    },
+    expectedLabel: EFFORT_LABEL,
   });
 }
 
