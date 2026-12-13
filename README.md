@@ -274,6 +274,10 @@ Use `/cospan-<harness>` for ad-hoc background dispatches, or save recurring mult
 
 No. Cospan runs locally as a pure ESM Node.js CLI, native plugin, and MCP server on top of the official CLIs you already authenticate (`agy`, `codex`, `claude`, `dsh`, `grok`), reusing your existing subscriptions without proxying credentials.
 
+### Why does restricted DSH fail with `0xC0000142` on Windows?
+
+When a child process has no inherited console, [DSH's Windows ACL sandbox](https://github.com/keli-wen/cospan/issues/79) can fail with `0xC0000142` (`3221225794` or `-1073741502`). Check for a newer DSH build. For trusted tasks only, you can temporarily use the default `--unrestricted` mode, which disables OS sandboxing.
+
 ### Why does Cospan use a different CLI version than my terminal?
 
 Desktop apps and terminals can have different `PATH` settings. Unless you set an override or pin a CLI, Cospan uses the first match on the host’s `PATH`. It won’t switch to a newer desktop copy automatically, since that copy may use a different account or configuration.

@@ -5,10 +5,38 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { dshDriver } from '../../src/runtime/drivers/dsh.mjs';
+import { formatCliFailure } from '../../src/runtime/jobs/diagnostics.mjs';
 import { COSPAN_BIN as BIN, FAKE_FILES } from '../helpers/paths.mjs';
 import { rmTree } from '../helpers/windows.mjs';
 
 const FAKE_DSH = FAKE_FILES.dsh;
+
+test('dsh Windows ACL hint is limited to restricted DLL initialization failures', () => {
+  const message = 'Shell failed';
+  const native = { target: 'dsh', exit_code: 1 };
+  const format = (overrides) =>
+    formatCliFailure(message, 'custom.exe', {
+      platform: 'win32',
+      permissions: 'restricted',
+      native,
+      ...overrides,
+    });
+
+  for (const exit_code of [3221225794, -1073741502]) {
+    assert.match(
+      format({ native: { ...native, exit_code } }),
+      /^Shell failed\n.*Windows ACL.*--unrestricted/
+    );
+  }
+  for (const stderr of ['exit 0xC0000142', 'exit 3221225794']) {
+    assert.match(format({ stderr }), /Windows ACL/);
+    assert.equal(format({ stderr, permissions: 'unrestricted' }), message);
+    assert.equal(format({ stderr, platform: 'linux' }), message);
+    assert.equal(format({ stderr, native: { target: 'codex' } }), message);
+  }
+  assert.equal(format({ stderr: 'exit 32212257940' }), message);
+  assert.equal(format({}), message);
+});
 
 function makeTempGitRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cospan-dsh-err-'));

@@ -224,7 +224,11 @@ export async function cmdWorker(jobId) {
   await runWorkerLifecycle(jobId, {
     onError({ error, spec }) {
       if (error.reason === 'target_error' || error.reason === 'missing_result') {
-        error.message = formatCliFailure(error.message, spec.binary);
+        error.message = formatCliFailure(error.message, spec.binary, {
+          native: error.native,
+          permissions: spec.permissions,
+          stderr: error.stderr,
+        });
       }
     },
     async run({ job, spec, root, signal }) {
