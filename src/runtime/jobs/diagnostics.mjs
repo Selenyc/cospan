@@ -30,25 +30,9 @@ const CLI_ACCESS_ERRORS = [
   /\b(requires? .{0,32}subscription|do not have access to (the |this )?model)\b/i,
 ];
 
-export function formatCliFailure(
-  message,
-  binary,
-  { native, permissions, stderr = '', platform = process.platform } = {}
-) {
-  if (
-    platform === 'win32' &&
-    native?.target === 'dsh' &&
-    permissions === 'restricted' &&
-    /(?:\b0xc0000142|\b3221225794|-1073741502)\b/i.test(
-      `${native.exit_code}\n${message}\n${stderr}`
-    )
-  ) {
-    return (
-      `${message}\nKnown upstream DSH Windows ACL sandbox limitation: child processes ` +
-      'without an inherited console can fail with 0xC0000142. Check for a newer DSH build ' +
-      'or temporarily use the default --unrestricted mode for trusted tasks.'
-    );
-  }
+export function formatCliFailure(message, binary, ctx) {
+  const driverHint = ctx?.driver?.formatFailureHint?.({ ...ctx, message });
+  if (driverHint) return `${message}\n${driverHint}`;
 
   const badFlag =
     /\b(unknown|unexpected|unsupported|unrecognized) (cli )?(argument|option|flag)s?\b|no such option/i;

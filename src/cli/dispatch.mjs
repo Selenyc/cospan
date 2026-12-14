@@ -282,7 +282,12 @@ async function executeForegroundAsk(driver, binary, inv, options) {
     });
   } catch (err) {
     die(
-      formatCliFailure(err.message, binary, { native: err.native, permissions, stderr: res.stderr })
+      formatCliFailure(err.message, binary, {
+        driver,
+        native: err.native,
+        permissions,
+        stderr: res.stderr,
+      })
     );
   }
   if (res.stdinError || !res.stdinFinished) {

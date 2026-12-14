@@ -225,6 +225,7 @@ export async function cmdWorker(jobId) {
     onError({ error, spec }) {
       if (error.reason === 'target_error' || error.reason === 'missing_result') {
         error.message = formatCliFailure(error.message, spec.binary, {
+          driver: getDriver(spec.target),
           native: error.native,
           permissions: spec.permissions,
           stderr: error.stderr,

@@ -275,10 +275,6 @@ _更详细的架构取舍对比可参考深度介绍文中的 [Appendix：与常
 
 不需要。Cospan 是零运行时依赖的本地 Node.js CLI、原生插件和 MCP Server，直接驱动你本机已登录的官方 CLI，复用现有订阅配额，不代理也不中转账号凭据。
 
-### 为什么在 Windows 上用 `--restricted` 运行 DSH 会报 `0xC0000142`？
-
-子进程没有继承控制台时，[DSH 的 Windows ACL 沙箱](https://github.com/keli-wen/cospan/issues/79)可能报错 `0xC0000142`（`3221225794` 或 `-1073741502`）。请先检查 DSH 是否有新版本。如果任务可信，可以临时改用默认的 `--unrestricted` 模式，这会关闭操作系统沙箱。
-
 ### 为什么 Cospan 用的 CLI 版本和终端不一样？
 
 桌面应用和终端的 `PATH` 可能不同。除非你用 `*_BIN` 指定了 CLI 或固定了路径，Cospan 会优先使用宿主 `PATH` 中第一个匹配的 CLI。桌面应用自带的版本可能使用不同的账号或配置，所以即使它的版本更高，Cospan 也不会自动切换过去。
